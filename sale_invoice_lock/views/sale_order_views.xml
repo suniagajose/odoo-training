@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_order_form_invoice_lock" model="ir.ui.view">
+        <field name="name">sale.order.form.invoice.lock</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <!-- Fragment 1: embedded <form> (sol_o2m widget) -->
+            <xpath expr="//field[@name='order_line']/form//field[@name='price_unit']" position="attributes">
+                <attribute name="readonly">qty_invoiced &gt; 0</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/form//div[@name='discount']/field[@name='discount']" position="attributes">
+                <attribute name="readonly">qty_invoiced &gt; 0</attribute>
+            </xpath>
+
+            <!-- Fragment 2: desktop <list> - price_unit already readonly in core, only discount is missing -->
+            <xpath expr="//field[@name='order_line']/list//field[@name='discount']" position="attributes">
+                <attribute name="readonly">qty_invoiced &gt; 0</attribute>
+            </xpath>
+
+            <!-- Fragment 3: <kanban class="o_kanban_mobile"> card -->
+            <xpath expr="//field[@name='order_line']/kanban//field[@name='price_unit']" position="attributes">
+                <attribute name="readonly">qty_invoiced &gt; 0</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/kanban//field[@name='discount']" position="attributes">
+                <attribute name="readonly">qty_invoiced &gt; 0</attribute>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
